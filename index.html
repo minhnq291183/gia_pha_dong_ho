@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gia phả dòng họ</title>
+<style>
+:root{color-scheme:light;--tl:#8a5a35;--bg:#f2e4d0;--card:#fcf5ea;--tx:#3a2a1e;--mut:#7a6149;--pri:#7a4a2a;--pri2:#a8693c;--ln:#dcc3a0;--m:#dfe8ea;--f:#f5dccb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:#6b4226;color:#fff;padding:14px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+header h1{font-size:18px;margin:0;flex:1;min-width:180px;font-family:Georgia,serif}
+nav{display:flex;gap:4px;overflow-x:auto;padding:8px 12px;background:var(--card);border-bottom:1px solid var(--ln)}
+button,select,input,textarea{font:inherit;color:inherit}
+nav button{border:0;background:none;padding:8px 14px;border-radius:20px;color:var(--mut);cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--pri);color:#fff}
+.btn{border:1px solid var(--ln);background:var(--card);padding:7px 12px;border-radius:8px;cursor:pointer}
+.btn.on{background:var(--pri);color:#fff;border-color:var(--pri)}.btn:disabled{opacity:.4}
+#ab{position:absolute;left:10px;right:62px;bottom:10px;z-index:6;background:var(--card);border:2px solid var(--pri);border-radius:14px;padding:8px 10px;box-shadow:0 6px 20px rgba(60,35,15,.3)}#ab[hidden]{display:none}
+#ab .abn{font-weight:700;margin-bottom:6px;color:var(--pri);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#ab .abr{display:flex;gap:6px;flex-wrap:wrap}#ab .btn{padding:9px 12px;min-height:40px}#ab .del{margin-left:auto;color:#b3261e;border-color:#e3b3ae}
+.btn.p{background:var(--pri);color:#fff;border-color:var(--pri)}
+header .btn{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+main{padding:12px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.bar input,.bar select{padding:8px;border:1px solid var(--ln);border-radius:8px;background:var(--card);min-width:0}
+.view{display:none}.view.on{display:block}
+#tw{touch-action:pan-x pan-y;overflow:auto;border:1px solid #dcc3a0;border-radius:12px;background:var(--card);padding:20px;height:68vh}
+#zoom{transform-origin:0 0;width:max-content;position:relative}
+#zoom>svg.ln{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.tree ul{display:flex;justify-content:center;padding:22px 0 0;margin:0;position:relative;list-style:none}
+.tree li{display:flex;flex-direction:column;align-items:center;padding:26px 8px 0;position:relative}
+.tree>ul{padding-top:0}.tree>ul>li{padding-top:0}
+.pair{display:flex;gap:4px;align-items:center}
+.nd{width:116px;padding:8px 6px;border-radius:10px;border:1.5px solid #cdae82;text-align:center;cursor:pointer;font-size:13px;position:relative}
+.nd.m{background:var(--m)}.nd.f{background:var(--f)}
+.nd.sel{border-color:var(--pri) !important;box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 30%,transparent)}
+.nd b{display:block;line-height:1.25}.nd small{color:var(--mut);font-size:11px}
+.nd.dead::after{content:"✝";position:absolute;top:2px;right:5px;font-size:11px;color:var(--mut)}
+.tg{font-size:11px;border:1px solid var(--ln);background:var(--card);border-radius:10px;padding:0 7px;margin-top:4px;cursor:pointer}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:14px;margin-bottom:10px}
+.ev{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln)}
+.ev:last-child{border:0}.ev .d{min-width:62px;font-weight:700;color:var(--pri)}
+dialog{border:0;border-radius:14px;padding:18px;width:min(420px,94vw);background:var(--card);color:var(--tx)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+dialog label{display:block;font-size:13px;color:var(--mut);margin-top:8px}
+dialog input,dialog select,dialog textarea{width:100%;padding:8px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)}
+.row{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+#res{font-size:17px;line-height:1.6}
+header{background:linear-gradient(135deg,#6b4226,#8d5a34);box-shadow:0 2px 10px rgba(107,66,38,.3)}
+.card{box-shadow:0 1px 4px rgba(0,0,0,.06)}
+#cv{position:relative}
+#tw{background-image:radial-gradient(#e6d2b0 1px,transparent 1px);background-size:20px 20px;cursor:grab;border-radius:16px;height:70vh}
+#tw:active{cursor:grabbing}
+.nd{box-shadow:0 2px 8px rgba(150,100,40,.16);transition:transform .15s}.nd:hover{transform:translateY(-2px)}
+.seg{display:flex;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:8px;cursor:pointer;color:var(--mut)}
+.seg button.on{background:var(--pri);color:#fff}
+.zc{position:absolute;right:14px;bottom:14px;display:flex;flex-direction:column;gap:6px;z-index:5}
+.zc button{width:40px;height:40px;border-radius:50%;border:1px solid var(--ln);background:var(--card);box-shadow:0 2px 8px rgba(0,0,0,.18);font-size:20px;cursor:pointer;color:var(--pri)}
+#zoom.mind{position:relative}
+.mn{position:absolute;width:176px;height:48px;border-radius:24px;padding:4px 14px;display:flex;flex-direction:column;justify-content:center;border:2px solid;cursor:pointer;font-size:13px;box-shadow:0 2px 6px rgba(0,0,0,.1);transition:transform .15s}
+.mn:hover{transform:scale(1.04)}
+.mn.m{background:var(--m)}.mn.f{background:var(--f)}
+.mn b,.mn small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.mn small{color:var(--mut);font-size:11px}
+.mn.sel{box-shadow:0 0 0 4px color-mix(in srgb,var(--pri) 30%,transparent)}
+.mn .tg{position:absolute;right:-13px;top:calc(50% - 10px);margin:0;height:20px;line-height:18px;padding:0 6px}
+#nav{position:fixed;right:12px;top:calc(env(safe-area-inset-top,0px) + 56px);z-index:20;flex-direction:column;gap:2px;min-width:230px;padding:6px;border:1px solid var(--ln);border-radius:14px;box-shadow:0 10px 28px rgba(0,0,0,.3);overflow:visible}
+#nav[hidden]{display:none}
+#nav button,#nav label{text-align:left;padding:10px 12px;border-radius:8px;cursor:pointer;color:var(--tx);display:block;font-size:15px}
+#nav button:hover,#nav label:hover{background:var(--bg)}
+#nav button.on{background:var(--pri);color:#fff}
+#nav hr{border:0;border-top:1px solid var(--ln);margin:4px 0;width:100%}
+.bg{position:absolute;top:-10px;right:2px;display:flex;gap:1px;font-size:12px;line-height:1;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:2px 4px;z-index:2}
+.nd,.mn{overflow:visible}
+#leg{padding:8px 14px}#leg summary{cursor:pointer;font-weight:700;font-size:16px;color:var(--pri)}
+#legb{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:12px;font-size:16px}
+#legb span{display:inline-flex;align-items:center;gap:7px}
+.sw{width:24px;height:17px;border-radius:4px;border:1px solid var(--ln);display:inline-block}
+.bgl{display:inline-flex;gap:2px;margin-left:6px}
+#lst .bg{position:static;display:inline-flex;margin-left:4px}
+.nd{border-color:var(--al)}.nd.alive{border-width:2.5px}.nd.dead{border-color:var(--dd);border-width:3px}
+.mn.dead{border-color:var(--dd);border-width:3px}.mn.alive{border-color:var(--al);border-width:2.5px}
+.mn.dead::after{content:"✝";position:absolute;left:8px;top:-8px;font-size:11px;background:var(--card);border-radius:6px;padding:0 3px}
+:root{--dd:#111;--al:#2f8a84}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="ttl" title="Bấm để đổi tên">Gia phả dòng họ Nguyễn Văn</h1>
+  <button class="btn" id="mb">☰ Menu</button>
+  
+  
+</header>
+<nav id="nav" hidden>
+  <button data-v="tree" class="on">Cây gia phả</button>
+  <button data-v="list">Thành viên</button>
+  <button data-v="kin">Xưng hô</button>
+  <button data-v="ev">Ngày giỗ & sinh nhật</button>
+  <hr>
+  <button id="add">＋ Thêm thành viên</button>
+  <button id="ren">Đổi tên gia phả</button>
+  <button id="exph">Tải bản đã chỉnh sửa (.html)</button>
+  <button id="exp">Xuất JSON</button>
+  <label>Nhập JSON<input type="file" id="imp" accept=".json" hidden></label>
+  <button onclick="window.print()">In</button>
+</nav>
+<main>
+ <div class="card" id="warn" hidden style="border:2px solid #b3261e"><b style="color:#b3261e">⚠ Trình duyệt này không tự lưu được.</b> Các chỉnh sửa sẽ mất khi đóng trang. Bấm nút dưới để tải về bản đã sửa (mở file đó lên là có đủ dữ liệu), hoặc dùng Menu → Xuất JSON.<div class="row"><button class="btn p" id="dlh">⬇ Tải bản đã chỉnh sửa (.html)</button></div></div>
+ <section class="view on" id="v-tree">
+  <div class="bar">
+   <select id="root"></select>
+   <div class="seg"><button data-m="tree" class="on">Sơ đồ cây</button><button data-m="mind">Mindmap</button></div>
+   <button class="btn" id="ed">✎ Chỉnh sửa</button><button class="btn" id="undo" hidden>↶ Hoàn tác</button>
+   
+  </div>
+  <details class="card" id="leg"><summary>Chú thích</summary><div id="legb"></div></details>
+  <div id="cv"><div id="ab" hidden></div><div id="tw"><div id="zoom" class="tree"></div></div><div class="zc"><button id="zr" title="Đặt lại">⟲</button></div></div>
+ </section>
+ <section class="view" id="v-list">
+  <div class="bar"><input id="q" placeholder="Tìm theo tên…" style="flex:1"></div>
+  <div id="lst"></div>
+ </section>
+ <section class="view" id="v-kin">
+  <div class="card">
+   <label>Người thứ nhất</label><select id="ka" style="width:100%;padding:8px"></select>
+   <label style="margin-top:10px;display:block">Người thứ hai</label><select id="kb" style="width:100%;padding:8px"></select>
+   <div class="row"><button class="btn p" id="kgo">Xem quan hệ</button></div>
+  </div>
+  <div class="card" id="res">Chọn hai người để xem họ gọi nhau là gì.</div>
+ </section>
+ <section class="view" id="v-ev"><div class="card" id="evs"></div></section>
+</main>
+
+<dialog id="dlg"><form method="dialog" id="f">
+  <h3 id="dt" style="margin:0 0 4px;color:var(--pri)">Thành viên</h3>
+  <label>Họ và tên</label><input id="fn" required>
+  <label>Giới tính</label><select id="fg"><option value="m">Nam</option><option value="f">Nữ</option></select>
+  <label>Ngày sinh (dương lịch, vd 1950 hoặc 12/03/1950)</label><input id="fb">
+  <label>Ngày mất (dương lịch)</label><input id="fd">
+  <label>Ngày giỗ âm lịch (dd/mm)</label><input id="fl" placeholder="15/07">
+  <label>Con của (cha)</label><select id="fp"></select>
+  <label>Vợ/chồng của</label><select id="fs"></select>
+  <label>Chú thích (danh hiệu)</label><div id="ftg"></div>
+  <label>Ghi chú</label><textarea id="fnote" rows="2"></textarea>
+  <div class="row"><button class="btn p" value="ok">Lưu</button><button class="btn" value="x" formnovalidate>Hủy</button>
+  <button class="btn" type="button" id="fdel" style="margin-left:auto;color:#c0392b">Xóa</button></div>
+</form></dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const SEED={title:"Gia phả dòng họ Nguyễn Văn",m:[
+{id:1,n:"Nguyễn Văn Tổ",g:"m",b:"1900",d:"1975",dl:"10/02",p:null,s:2},
+{id:2,n:"Trần Thị Mão",g:"f",b:"1905",d:"1980",dl:"05/08",p:null,s:1},
+{id:3,n:"Nguyễn Văn Cả",g:"m",b:"1928",d:"2001",dl:"20/11",p:1,s:4},
+{id:4,n:"Lê Thị Hoa",g:"f",b:"1932",d:"",dl:"",p:null,s:3},
+{id:5,n:"Nguyễn Văn Hai",g:"m",b:"1931",d:"",dl:"",p:1,s:null},
+{id:6,n:"Nguyễn Thị Ba",g:"f",b:"1935",d:"",dl:"",p:1,s:null},
+{id:7,n:"Nguyễn Văn Minh",g:"m",b:"1955",d:"",dl:"",p:3,s:8},
+{id:8,n:"Phạm Thị Lan",g:"f",b:"1958",d:"",dl:"",p:null,s:7},
+{id:9,n:"Nguyễn Thị Hạnh",g:"f",b:"1960",d:"",dl:"",p:3,s:null},
+{id:10,n:"Nguyễn Văn Sơn",g:"m",b:"1958",d:"",dl:"",p:5,s:null},
+{id:11,n:"Nguyễn Văn Khoa",g:"m",b:"1982",d:"",dl:"",p:7,s:null},
+{id:12,n:"Nguyễn Thị Mai",g:"f",b:"1985",d:"",dl:"",p:7,s:null},
+{id:13,n:"Nguyễn Văn An",g:"m",b:"1986",d:"",dl:"",p:10,s:null}]};
+let mode="tree",S,D,sel=null,zoom=1,edit=false,hist=[],editId=null,closed=new Set(),pre={};
+const KEY="giapha-nx-v5";
+const RAW=`1|Cụ Kiêng (Thái Tổ)|m|1780|1850|23/12|||Khoảng 1780–1850 · Giỗ 23 tháng chạp|mat|
+2|Cụ Thịnh|m|||24/8|1|3|Gò Giữa – Trưởng chi 3|tt mat|
+3|Cụ Cội|f|||30/4||2|Gốc Đa|mat|
+4|Cụ Diên|m|||15/11|2|6|Cửu Lạc – Trưởng nhánh 1|tt mat|7,8
+5|Cụ Điều|m||||2||Nhánh 2|tt mat|
+6|Cụ Cọi|f|||24/4||4|Cửu Lạc|mat|
+7|Cụ Vinh|f|||6/5||4|Cửu Lạc|mat|
+8|Cụ Phú|f|||19/12||4|Cây Chanh – mất mộ|mat|
+9|Cụ Ngáy|f||||4||Lấy chồng Tiền Huân, không con|mat|
+10|Cụ Khò|f||||4||Lấy chồng Tiền Huân, không con|mat|
+11|Cụ Lộ|m|||4/11|4||Con riêng (mẹ Cụ Phú)|cr mat|
+12|Cụ Duấn|m|||13/10|4|13|Cửu Lạc|mat|
+13|Cụ Lục (Cụ Chín)|f|1873|1967|||12||mat tho|
+14|Cụ Hán|m|||16/7|4|15|Cửu Lạc|mat|
+15|Cụ Ná|f|||2/10||14|Cửu Lạc|mat|
+16|Cụ Bút|m|1898|1938|10/7|12|17|Cửa Làng|mat|18,19
+17|Cụ Hạ|f|1900|1953|6/8||16|Cửa Làng|mat|
+18|Cụ Vi|f|||6/8||16|Cửa Làng|mat|
+19|Cụ Thơ|f|1898|1971|22/3||16|Gò Xóm|mat|
+20|Cụ Điển|f|||16/5|12||Đã lấy chồng, không con · Cửu Lạc|mat|
+21|Cụ Thu|f|||28/1|12||Cửu Lạc|mat|
+22|Cụ Thi|f|||6/11|12||Mất năm 18 tuổi · Cửu Lạc|mat|
+23|Cụ Cuộc|f|1900|||14||Thất lạc|mat|
+24|Cụ Kiêu|m|1902|1971|2/11|14|25|Cửa Làng|mat|
+25|Cụ Tẹo|f|1904|2001|18/4||24|Cây Đun|mat tho|
+26|Cụ Cờ|f|1904|||14||Thất lạc|mat|
+27|Cụ Thắp|m|||8/4|14||Mất lúc 6 tuổi|mat|
+28|Cụ Thêm|m|1918|1984|16/5|14|29|Cửa Làng · Con nuôi của Cụ Duấn (đường chấm đỏ trên phả đồ)|mat cn|
+29|Cụ Gửi|f|1918|2008|8/11||28|Gò Xóm|mat tho|
+30|Thắp|f|1919|1994|12/4|16||Gò Xóm|mat|
+31|Sách|m|1923|1979|15/4|16|32|Cửa Làng|mat|33
+32|Phèn|f|1924|1948|4/10||31|Cửa Làng|mat|
+33|Nhợ|f|1925|2019|||31||mat tho|
+34|Văn|m|1927|1991|12/10|16|35|Cửa Làng|mat|
+35|Đởm|f|1927|2008|22/7||34|Đồng Me|mat|
+36|Vũ|f|1929|||16||||
+37|Luận|f|1928|1990|24/10|16||Cửa Làng|mat|
+38|Vạn|m|1945|2016||31|39||mat dv|
+39|Thu|f|1951||||38|||
+40|Tèo|f||||31||(??? – chưa rõ thông tin)|mat|
+41|Điệp|f|1952|||31||Ngọc Tảo||
+42|Thảo|m|1956|2011|19/1|31|43|Thái Nguyên|mat|
+43|Mạnh|f|1959||||42|||
+44|Thiệu|f|1959|||31||||
+45|Lịch|m|1962|||31|46||qd|
+46|Luyến|f|1966||||45|||
+47|Giảng|f|1966|||31||||
+48|Hoà|m|1969|||31|49|Kim Sơn||
+49|Vui|f|1971||||48|||
+50|Chúc|m|1973|||38|51|||
+51|Ngân|f|1975||||50|||
+52|Lộc|m|1973|||38|53|||
+53|Hoàn|f|1977||||52|||
+54|Đông|m|1977|||38|||qd|
+55|Phương|m|1985|||38|56|||
+56|Phương|f|1993||||55|||
+57|Oanh|f|2007|||50|||dh|
+58|Uyên|f|2008|||50||||
+59|Phúc|m|2010|||50||||
+60|Hải Yến|f|2018|||50||||
+61|Hoan|f|1996|||52|||dh|
+62|Hoa|f|2002|||52|||dh|
+63|Tường|m|2018|||55||||
+64|Thư|f|2019|||55||||
+65|Hưởng|m|2023|||55||||
+66|Minh|m|1983|||42|67||dh|
+67|Trang|f|1986||||66|||
+68|L Đan|f|2011|||66||||
+69|L Chi|f|2019|||66||||
+70|Xuyến|f|1988|||45||||
+71|Sự|m|1990|||45||||
+72|Chính|m|1997|||45|73||qd|
+73|Thuý|f|1997||||72|||
+74|(chưa rõ tên)|m||||72||Con riêng (đường chấm trên phả đồ)|cr|
+75|Bình|m|1992|||48|76||dh|
+76|Vân|f|1988||||75|||
+77|Đức|m|2010|||75||Con riêng (đường chấm trên phả đồ)|cr|
+78|An|m|2022|||75||||
+79|Phương|f|1993|||48||||
+80|Hoa|f|||21/2|34|||mat|
+81|Nho|m|1951|2009|1/5|34|82||mat qd|83
+82|Tuý|f|1952||||81|||
+83|Tỵ|f|1954||||81|||
+84|Nhàn|f|1978|||81||||
+85|Tấn|m|1981|||81|86|||
+86|Vui|f|1983||||85|||
+87|Hương|f|1983|||81||||
+88|Hợp|f|1985|||81||||
+89|Hiền|f|2001|||85||||
+90|Tiến|m|2005|||85||||
+91|B Yến|f|2015|||85||||
+92|Huấn|m|1954|||34|93||qd|
+93|Nở|f|1957||||92|||
+94|Hạnh|f|||15/4|34|||mat|
+95|Phòng|m|1959|2011|8/3|34|96||mat|
+96|Minh|f|1959||||95|||
+97|Học|m|1962|2023||34|98||mat qd|
+98|Loan|f|1958||||97|||
+99|Kiểm|f|1966|||34||||
+100|Hoàn|m|1971|||34|101|||
+101|Bình|f|1975||||100|||
+102|Huân|m|1980|||92|103|||
+103|Lệ|f|1984||||102|||
+104|Hùng|m|1981|||92|105||qd|
+105|Hồng|f|1985||||104|||
+106|Hằng|f|1985|||92||||
+107|Hưởng|m|2002|||102|||dh|
+108|Xuân|f|2003|||102||||
+109|Huyền|f|2005|||102||||
+110|V Anh|f|2009|||104||||
+111|Dũng|m|2011|||104||||
+112|Tùng|m|2017|||104||||
+113|Toàn|m|1981|||95|114||qd|
+114|Hảo|f|1980||||113|||
+115|Trường|m|1982|||95|116|||
+116|Tâm|f|1984||||115|||
+117|Cống|m|1984|2008||95|||mat|
+118|Phương|m|2009|||113||||
+119|K Ly|f|2011|||113||||
+120|Đại|m|2003|||115|||dh|
+121|Nhi|f|2009|||115||||
+122|Huy|m|1988|||97|123|||
+123|Hương|f|1989||||122|||
+124|Hưng|m|1989|||97|125|||
+125|Dung|f|1993||||124|||
+126|Hoàng|m|2020|||122||||
+127|Duy|m|2011|||124||||
+128|Thư|f|2013|||124||||
+129|Phúc|m|2019|||124||||
+130|Phương|f|1995|||100||||
+131|Nam|m|1997|||100|||dh|
+132|Yên|f|2008|||100||||
+133|Đạt|m|2010|||100||||
+134|Bằng|f|1931|2011|7/3|24|||mat|
+135|Kỳ|m|1933|1990|14/9|24||Cửa Làng|mat|
+136|Bìa|f|1935|1940||24|||mat|
+137|Bích|f|1938|||24||||
+138|Lưu|m|1946|2024||24|139||mat qd tb|
+139|Mộc|f|1953|2005|23/8||138|Đồng Me|mat|
+140|Lựu|m|1951|||24|141|||
+141|Liệu|f|1952||||140|||
+142|Thuỷ|m|1972|||138|143|||
+143|Huyền|f|1979||||142|||
+144|Trường|m|1975|||138|145|||
+145|Hương|f|1982||||144|||
+146|Trung|m|1977|||138|147||qd|
+147|Hà|f|1985||||146|||
+148|Thọ|m|1980|||138|149||dh|
+149|Lý|f|1998||||148|||
+150|Trang|f|2001|||142|||dh|
+151|Quỳnh|f|2006|||142||||
+152|Hoàng|m|2007|||142|||dh|
+153|Giang|m|2007|||144||||
+154|Long|m|2012|||144||||
+155|Tuấn Minh|m|2016|||146||||
+156|Tuấn Khoa|m|2018|||146||||
+157|Gia Hân|f|2012|||148||||
+158|Mộc Trà|f|2018|||148||||
+159|Đan|f||||148||Năm sinh trên phả đồ bị cắt (chỉ thấy “201…”)||
+160|Cường|m|1973|||140|161|||
+161|Tưởng|f|1975||||160|||
+162|Lập|f|1976|||140||||
+163|Na|f|1978|||140||||
+164|Nết|f|1981|||140||||
+165|Duy|m|1984|||140|||dh|
+166|Phương|f|1995|||160|||dh|
+167|Tuân|m|1997|||160|168||qd|
+168|Loan|f|2002||||167|||
+169|Linh|f|2024|||167||||
+170|Thậm|m|1942|2010||28|171||mat|
+171|Cơm|f|1947|2019|||170|Mất tháng 11/2019|mat|
+172|Thoại|m|1943|1946|9/6|28||Gò Gợi|mat|
+173|Việt|f|1947|||28||Lấy chồng Việt Trì||
+174|Sử|f|1950|1972|20/12|28||Liệt sĩ (NTLS)|mat ls qd|
+175|Sửu|f|1952|||28||Lấy chồng Quảng Bình|dv|
+176|Tỵ|m|1953|2006|27/6|28|177|Gò Xóm|mat dv|
+177|Hoa|f|1957||||176|||
+178|Tý|m|1957|2022||28|179|Thái Nguyên|mat|
+179|Tuyết|f|1959||||178||dh|
+180|Túc|m|1959|||28|181||dh|
+181|Hà|f|1962||||180|||
+182|Sanh|m|1963|||28|183||dh dv qd|
+183|Thịnh|f|1965||||182||dh dv|
+184|Tuấn|m|1972|||170|185||ts dv|
+185|Oanh|f|1975||||184||ts dv|
+186|Liên|f|1974|||170|||dh|
+187|Sơn|m|1976|||170|188||dh dv|
+188|Phương|f|1983||||187||dh|
+189|Tú Anh|f|2004|||184||||
+190|M Anh|f|2007|||187||||
+191|Tú|m|2012|||187||||
+192|Thắng|m|1982|||176|193||dh dv|
+193|Trang|f|1987||||192||dh dv|
+194|T Anh|m|1984|||176|195||dh|
+195|Tính|f|1983||||194||dh|
+196|Thái|m|2012|||192||||
+197|Thư|f|2016|||192||||
+198|Tùng|m|2011|||194||||
+199|T Long|m|2013|||194||||
+200|T Nhung|f|1990|||178|||dh|
+201|H Nhung|f|1995|||178|||dh|
+202|Dũng|m|1987|||180|203||ts dv|
+203|Nguyên|f|1993||||202||dh|
+204|Thuỷ|f|1990|||180|||ts|
+205|Minh Vũ|m|2018|||202||||
+206|Minh Vi|f|2024|||202||||
+207|Nam|m|1989|||182|208||dh|
+208|Thuý|f|1990||||207||dh|
+209|Hải|m|2002|||182||||
+210|Ngọc Hân|f|2014|||207||||
+211|An Nhiên|f|2022|||207||||`;
+const SEED2={title:"Gia phả Nguyễn Xuân – Chi 3 – Nhánh 1",m:RAW.split("\n").map(l=>{const [id,n,g,b,d,dl,p,s,note,tg,sx]=l.split("|");return {id:+id,n,g:g||"m",b,d,dl,p:+p||null,s:+s||null,note:note||"",tg:tg||"",sx:sx?sx.split(",").map(Number):[]}})};
+let EMBED=/*E*/null/*E*/,saveOK=true;
+function load(){let a=null;try{a=JSON.parse(localStorage.getItem(KEY))}catch(e){}const e=EMBED&&EMBED.m?EMBED:null;S=(a&&a.m&&(!e||(a.ts||0)>=(e.ts||0)))?a:(e||JSON.parse(JSON.stringify(SEED2)));D=S.m;$("#ttl").textContent=S.title}
+function snap(){hist.push(JSON.stringify(S.m));if(hist.length>30)hist.shift();updUndo()}
+function updUndo(){const u=$("#undo");if(u){u.hidden=!edit;u.disabled=!hist.length;u.textContent="↶ Hoàn tác"+(hist.length?" ("+hist.length+")":"")}}
+function delMember(id){const m=by(id);if(!m||!confirm(`Xóa "${m.n}"?\n(Nếu nhỡ tay, bấm ↶ Hoàn tác để khôi phục.)`))return false;snap();D.forEach(x=>{if(x.p==id)x.p=null;x.sx=(x.sx||[]).filter(k=>k!=id);if(x.s==id)x.s=x.sx.shift()||null});S.m=D=D.filter(x=>x.id!=id);save();return true}
+function updAB(){const ab=$("#ab"),m=edit&&sel?by(sel):null;ab.hidden=!m;if(!m)return;ab.innerHTML=`<div class="abn">${esc(m.n)}</div><div class="abr"><button class="btn" data-a="kid">＋ Con</button><button class="btn" data-a="sp">＋ Vợ/chồng</button><button class="btn" data-a="ed">✎ Sửa</button><button class="btn del" data-a="del">🗑 Xóa</button></div>`}
+function save(){S.ts=Date.now();saveOK=true;try{localStorage.setItem(KEY,JSON.stringify(S));if(localStorage.getItem(KEY)==null)saveOK=false}catch(e){saveOK=false}warn()}
+function warn(){const w=$("#warn");if(w)w.hidden=saveOK}
+function dlHtml(){const c=document.documentElement.cloneNode(true);["#zoom","#lst","#evs","#legb"].forEach(q=>{const e=c.querySelector(q);if(e)e.innerHTML=""});
+  const h="<!DOCTYPE html>\n"+c.outerHTML.replace(/let EMBED=\/\*E\*\/[\s\S]*?\/\*E\*\//,()=>"let EMBED=/*E"+"*/"+JSON.stringify(S).replace(/</g,"\\u003c")+"/*E"+"*/");
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([h],{type:"text/html"}));a.download="gia-pha-da-sua.html";a.click()}
+const by=id=>D.find(x=>x.id==id);
+const spo=m=>[m.s].concat(m.sx||[]).map(by).filter(Boolean);
+const yr=m=>parseInt((m.b||"").slice(-4))||0;
+const kids=id=>D.filter(x=>x.p==id).sort((a,b)=>yr(a)-yr(b));
+const LEG={mat:["✝","Đã mất"],tt:["👑","Trưởng chi, trưởng nhánh"],ls:["🕯️","Liệt sĩ"],tb:["🩹","Thương binh"],qd:["🚩","Tham gia quân đội"],ts:["🎓","Tiến sỹ, thạc sỹ"],dh:["📘","Đại học"],dv:["❤️‍🔥","Đảng viên"],tho:["⭐","Thọ trên 90 tuổi"],cr:["🔹","Con riêng"],cn:["🤝","Con nuôi"]};
+const isD=m=>!!(m.d||m.dl||(m.tg||"").split(" ").includes("mat"));
+const bdg=m=>{const t=(m.tg||"").split(" ").filter(x=>LEG[x]&&x!="mat");return t.length?`<span class="bg" title="${t.map(x=>LEG[x][1]).join(", ")}">${t.map(x=>LEG[x][0]).join("")}</span>`:""};
+function renderLeg(){$("#legb").innerHTML=`<span><i class="sw" style="background:var(--m)"></i>Trai</span><span><i class="sw" style="background:var(--f)"></i>Gái</span><span><i class="sw" style="background:#cc99ff"></i>Dâu / rể</span><span><i class="sw" style="border:3px solid var(--dd);background:var(--card)"></i>Đã mất (viền đen) <b style="color:var(--mut)">(${D.filter(isD).length})</b></span><span><i class="sw" style="border:3px solid var(--al);background:var(--card)"></i>Còn sống (viền xanh ngọc) <b style="color:var(--mut)">(${D.filter(m=>!isD(m)).length})</b></span>`+Object.keys(LEG).filter(k=>k!="mat").map(k=>`<span>${LEG[k][0]} ${LEG[k][1]} <b style="color:var(--mut)">(${D.filter(m=>(m.tg||"").split(" ").includes(k)).length})</b></span>`).join("")}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function card(m){return `<div class="nd ${m.g} ${isD(m)?'dead':'alive'} ${sel==m.id?'sel':''}" data-id="${m.id}"><b>${esc(m.n)}</b><small>${esc(m.b||"?")}${m.d?" – "+esc(m.d):""}</small>${bdg(m)}</div>`}
+function node(m){
+  const sps=spo(m),ks=kids(m.id);
+  let h=`<li><div class="pair">${card(m)}${sps.map(card).join("")}</div>`;
+  if(ks.length)h+=`<button class="tg" data-t="${m.id}">${closed.has(m.id)?"＋ "+ks.length:"－"}</button>`;
+  if(ks.length&&!closed.has(m.id))h+=`<ul>${ks.map(node).join("")}</ul>`;
+  return h+"</li>"}
+function opts(el,list,blank){el.innerHTML=(blank?`<option value="">${blank}</option>`:"")+list.map(m=>`<option value="${m.id}">${esc(m.n)}${m.b?" ("+esc(m.b)+")":""}</option>`).join("")}
+function renderTree(){
+  const rv=$("#root").value;
+  const roots=D.filter(m=>!m.p&&!(m.s&&by(m.s)&&(by(m.s).p||by(m.s).id<m.id)));
+  opts($("#root"),roots);
+  $("#root").value=rv&&by(rv)?rv:(roots[0]||{}).id;
+  const r=by($("#root").value);
+  $("#zoom").className=mode=="tree"?"tree":"mind";$("#zoom").style.width=$("#zoom").style.height="";
+  $("#zoom").innerHTML=!r?"<p>Chưa có dữ liệu.</p>":mode=="tree"?`<ul>${node(r)}</ul>`:renderMind(r);
+  $("#zoom").style.transform=`scale(${zoom})`;updAB();updUndo();
+  const key=$("#root").value+mode,tw=$("#tw");
+  if(mode=="tree")drawLines();
+  if(window._ctr!=key){window._ctr=key;
+    if(mode=="tree"){const n=$("#zoom .nd");if(n){const t=tw.getBoundingClientRect(),r=n.getBoundingClientRect();tw.scrollTo(Math.max(0,tw.scrollLeft+r.left-t.left-(t.width-r.width)/2),0)}}
+    else{const n=$(`#zoom .mn[data-id="${$("#root").value}"]`);if(n){const t=tw.getBoundingClientRect(),r=n.getBoundingClientRect();tw.scrollTo(0,Math.max(0,tw.scrollTop+r.top-t.top-(t.height-r.height)/2))}else tw.scrollTo(0,0)}}}
+function drawLines(){
+  const z=$("#zoom"),zr=z.getBoundingClientRect(),sc=zoom||1;
+  const P=e=>{const r=e.getBoundingClientRect();return{l:(r.left-zr.left)/sc,r:(r.right-zr.left)/sc,t:(r.top-zr.top)/sc,b:(r.bottom-zr.top)/sc}};
+  let d="";
+  z.querySelectorAll("li").forEach(li=>{
+    const ul=li.querySelector(":scope>ul"),pr=li.querySelector(":scope>.pair"),bt=li.querySelector(":scope>.tg");
+    if(!ul||!pr||!bt)return;
+    const a=P(pr),y0=P(bt).b,x0=(a.l+a.r)/2;
+    const ks=[...ul.children].map(c=>c.querySelector(":scope>.pair>.nd")).filter(Boolean).map(P);
+    if(!ks.length)return;
+    const xs=ks.map(k=>(k.l+k.r)/2),ym=(y0+Math.min(...ks.map(k=>k.t)))/2;
+    d+=`M${x0} ${y0}V${ym}M${Math.min(x0,...xs)} ${ym}H${Math.max(x0,...xs)}`;
+    ks.forEach((k,i)=>{d+=`M${xs[i]} ${ym}V${k.t}`});
+  });
+  const old=z.querySelector("svg.ln");if(old)old.remove();
+  z.insertAdjacentHTML("afterbegin",`<svg class="ln" width="${z.offsetWidth}" height="${z.offsetHeight}"><path d="${d}" fill="none" stroke="var(--tl)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`)}
+function renderMind(r){
+  const NW=176,NH=48,GX=70,GY=14,P=24,it=[],ln=[],PAL=["#7a4a2a","#c0392b","#d98324","#2e7d6b","#2f6fa3","#7b4ea3","#a8456b"];
+  const vis=m=>closed.has(m.id)?[]:kids(m.id);
+  const H=m=>{const k=vis(m);return k.length?k.reduce((s,c)=>s+H(c),0):NH+GY};
+  let maxD=0;
+  function pl(m,d,top,c){
+    maxD=Math.max(maxD,d);
+    const k=vis(m),me={m,x:d*(NW+GX),c,n:kids(m.id).length};let t=top;const ch=[];
+    k.forEach((q,i)=>{ch.push(pl(q,d+1,t,d==0?i+1:c));t+=H(q)});
+    me.y=ch.length?(ch[0].y+ch[ch.length-1].y)/2:top+H(m)/2;
+    ch.forEach(o=>ln.push([me,o]));it.push(me);return me}
+  const h=H(r);pl(r,0,0,0);
+  const W=(maxD+1)*(NW+GX)-GX+P*2,Ht=h+P*2,z=$("#zoom");z.style.width=W+"px";z.style.height=Ht+"px";
+  return `<svg width="${W}" height="${Ht}" style="position:absolute;left:0;top:0">`+ln.map(([a,b])=>{const x1=a.x+NW+P,y1=a.y+P,x2=b.x+P,y2=b.y+P,xm=(x1+x2)/2;return `<path d="M${x1} ${y1}C${xm} ${y1} ${xm} ${y2} ${x2} ${y2}" fill="none" stroke="${PAL[b.c%PAL.length]}" stroke-width="3" opacity=".9"/>`}).join("")+"</svg>"+it.map(o=>{
+    const m=o.m,sp=spo(m);
+    return `<div class="mn ${m.g} ${isD(m)?'dead':'alive'} ${sel==m.id?'sel':''}" data-id="${m.id}" style="left:${o.x+P}px;top:${o.y-NH/2+P}px"><b>${esc(m.n)}</b><small>${sp.length?"&amp; "+sp.map(x=>esc(x.n)).join(", "):esc(m.b||"?")}</small>${bdg(m)}${o.n?`<button class="tg" data-t="${m.id}">${closed.has(m.id)?"+":"−"}</button>`:""}</div>`}).join("")}
+function renderList(){
+  const q=$("#q").value.toLowerCase();
+  $("#lst").innerHTML=D.filter(m=>m.n.toLowerCase().includes(q)).map(m=>{
+    const f=by(m.p),sp=spo(m);
+    return `<div class="card"><b>${esc(m.n)}</b> <small style="color:var(--mut)">${m.g=="m"?"Nam":"Nữ"} · ${esc(m.b||"?")}${m.d?" – "+esc(m.d):""}</small> ${bdg(m).replace("position:absolute","")}<br>
+    <small style="color:var(--mut)">${f?"Con của "+esc(f.n)+" · ":""}${sp.length?"Vợ/chồng: "+sp.map(x=>esc(x.n)).join(", ")+" · ":""}${kids(m.id).length} con</small>
+    ${m.note?`<div style="margin-top:4px">${esc(m.note)}</div>`:""}
+    <div class="row" style="margin-top:8px"><button class="btn" data-e="${m.id}">Sửa</button><button class="btn" data-c="${m.id}">＋ Thêm con</button></div></div>`}).join("")||"Không tìm thấy."}
+function renderEv(){
+  const ev=[];
+  D.forEach(m=>{
+    if(m.dl&&m.d)ev.push({k:"Giỗ (âm lịch)",d:m.dl,n:m.n,s:m.dl.split("/").reverse().map(x=>x.padStart(2,"0")).join("")});
+    const p=(m.b||"").split("/");
+    if(!m.d&&p.length==3)ev.push({k:"Sinh nhật",d:p[0]+"/"+p[1],n:m.n,s:p[1].padStart(2,"0")+p[0].padStart(2,"0")})});
+  ev.sort((a,b)=>a.s.localeCompare(b.s));
+  $("#evs").innerHTML=ev.length?ev.map(e=>`<div class="ev"><span class="d">${e.d}</span><span>${esc(e.n)}<br><small style="color:var(--mut)">${e.k}</small></span></div>`).join(""):"Chưa có ngày giỗ hoặc sinh nhật đầy đủ (dd/mm/yyyy). Hãy nhập thêm khi sửa thành viên.";}
+function render(){renderLeg();renderTree();renderList();renderEv();const l=D.slice().sort((a,b)=>a.n.localeCompare(b.n,"vi"));opts($("#ka"),l);opts($("#kb"),l)}
+
+/* Xưng hô (theo dòng cha) */
+function up(id){const a=[];let c=by(id);while(c){a.push(c.id);c=by(c.p)}return a}
+function rel(A,B){
+  if(A==B)return "Cùng một người.";
+  const a=by(A),b=by(B);
+  if(a.s==B)return `${b.n} là ${b.g=="m"?"chồng":"vợ"} của ${a.n}.`;
+  const ua=up(A),ub=up(B);let ia=-1,ib=-1;
+  for(let i=0;i<ua.length;i++){const j=ub.indexOf(ua[i]);if(j>=0){ia=i;ib=j;break}}
+  if(ia<0)return "Không cùng một nhánh trong cây (chưa tìm thấy tổ chung).";
+  const anc=by(ua[ia]),g=b.g=="m";
+  let t;
+  if(ia==0){t=["",g?"cha":"cha/mẹ"][0];const k=ib;
+    t=k==1?(g?"con trai":"con gái"):k==2?"cháu nội":k==3?"chắt":k==4?"chít":`cháu đời thứ ${k}`;
+    return `${b.n} là ${t} của ${a.n}.`}
+  if(ib==0){const k=ia;
+    t=k==1?(g?"cha":"mẹ"):k==2?(g?"ông nội":"bà nội"):k==3?(g?"cụ ông":"cụ bà"):k==4?"kỵ":`tổ đời trên ${k}`;
+    return `${b.n} là ${t} của ${a.n}.`}
+  if(ia==1&&ib==1){const o=yr(b)&&yr(a)&&yr(b)<yr(a);t=o?(g?"anh":"chị"):"em";return `${b.n} là ${t} ${g?"trai":"gái"} của ${a.n} (cùng cha).`}
+  if(ib==1&&ia>=2){const pa=by(ua[ia-1]);const o=yr(b)&&yr(pa)&&yr(b)<yr(pa);
+    t=g?(o?"bác":"chú"):"cô";return `${b.n} là ${t} của ${a.n} (${g?"anh/em trai":"chị/em gái"} của ${pa.n}, cùng cha).`}
+  if(ia==1&&ib>=2){return `${b.n} là cháu của ${a.n} (đời thứ ${ib}, nối qua ${anc.n}).`}
+  return `${b.n} là anh/chị/em họ hoặc họ hàng của ${a.n} — tổ chung là ${anc.n}, cách ${ia} đời và ${ib} đời.`}
+
+/* Dialog */
+function openDlg(id,parent,spouse){
+  editId=id;const sp0=spouse?by(spouse):null;const m=id?by(id):{n:"",g:sp0?(sp0.g=="m"?"f":"m"):"m",b:"",d:"",dl:"",p:parent||null,s:spouse||null,note:""};
+  $("#dt").textContent=id?"Sửa thành viên":"Thêm thành viên";
+  const l=D.filter(x=>x.id!=id);
+  opts($("#fp"),l,"— Không —");opts($("#fs"),l,"— Không —");
+  $("#fn").value=m.n;$("#fg").value=m.g;$("#fb").value=m.b||"";$("#fd").value=m.d||"";$("#fl").value=m.dl||"";
+  $("#fp").value=m.p||"";$("#fs").value=m.s||"";$("#fnote").value=m.note||"";
+  $("#ftg").innerHTML=Object.keys(LEG).map(k=>`<label style="display:inline-flex;gap:4px;margin:2px 10px 2px 0;color:var(--tx)"><input type="checkbox" value="${k}" style="width:auto" ${(m.tg||"").split(" ").includes(k)?"checked":""}>${LEG[k][0]} ${LEG[k][1]}</label>`).join("");
+  $("#fdel").style.display=id?"":"none";$("#dlg").showModal()}
+$("#f").addEventListener("submit",e=>{
+  if(e.submitter&&e.submitter.value!="ok")return;
+  snap();
+  const m=editId?by(editId):{id:Math.max(0,...D.map(x=>x.id))+1};
+  Object.assign(m,{n:$("#fn").value.trim(),g:$("#fg").value,b:$("#fb").value.trim(),d:$("#fd").value.trim(),dl:$("#fl").value.trim(),p:+$("#fp").value||null,s:+$("#fs").value||null,note:$("#fnote").value.trim(),tg:[...document.querySelectorAll("#ftg input:checked")].map(x=>x.value).join(" ")});
+  if(m.s){const o=by(m.s);if(o){m.sx=m.sx||[];if(o.s&&o.s!=m.id&&by(o.s)){o.sx=o.sx||[];if(!o.sx.includes(m.id))o.sx.push(m.id)}else o.s=m.id}}
+  if(!editId)D.push(m);sel=m.id;save();render()});
+$("#fdel").onclick=()=>{if(delMember(editId)){$("#dlg").close();render()}};
+
+/* Events */
+$("#nav").onclick=e=>{const v=e.target.dataset.v;if(!v)return;
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b==e.target));
+  document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id=="v-"+v))};
+$("#zoom").onclick=e=>{
+  const t=e.target.closest("[data-t]");if(t){const i=+t.dataset.t;closed.has(i)?closed.delete(i):closed.add(i);renderTree();return}
+  const n=e.target.closest(".nd,.mn");if(n){sel=+n.dataset.id;renderTree();if(!edit)openDlg(sel)}};
+$("#ab").onclick=e=>{const b=e.target.closest("button");if(!b||!sel)return;const a=b.dataset.a;
+  if(a=="kid")openDlg(null,sel);else if(a=="sp")openDlg(null,null,sel);else if(a=="ed")openDlg(sel);
+  else if(a=="del"&&delMember(sel)){sel=null;render()}};
+$("#ed").onclick=()=>{edit=!edit;$("#ed").classList.toggle("on",edit);$("#ed").textContent=edit?"✓ Xong":"✎ Chỉnh sửa";if(!edit)sel=null;updUndo();renderTree()};
+$("#undo").onclick=()=>{if(!hist.length)return;S.m=D=JSON.parse(hist.pop());save();render()};
+$("#lst").onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.e)openDlg(+b.dataset.e);if(b.dataset.c)openDlg(null,+b.dataset.c)};
+$("#add").onclick=()=>openDlg(null,sel);
+$("#root").onchange=renderTree;$("#q").oninput=renderList;
+$("#kgo").onclick=()=>{$("#res").textContent=rel(+$("#ka").value,+$("#kb").value)};
+$("#ttl").onclick=()=>{const t=prompt("Tên gia phả:",S.title);if(t){S.title=t;$("#ttl").textContent=t;save()}};
+$("#dlh").onclick=$("#exph").onclick=dlHtml;
+$("#exp").onclick=()=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"}));a.download="gia-pha.json";a.click()};
+$("#imp").onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const j=JSON.parse(r.result);if(!j.m)throw 0;S=j;D=S.m;$("#ttl").textContent=S.title||"Gia phả";save();render()}catch(x){alert("File không hợp lệ")}};r.readAsText(f)};
+document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{mode=b.dataset.m;document.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x==b));renderTree()});
+$("#zr").onclick=()=>{zoom=1;window._ctr=null;renderTree()};
+(()=>{const w=$("#tw");let d=null,mv=false;
+ w.addEventListener("pointerdown",e=>{if(e.target.closest("button"))return;d={x:e.clientX,y:e.clientY,l:w.scrollLeft,t:w.scrollTop};mv=false});
+ w.addEventListener("pointermove",e=>{if(!d||e.pointerType=="touch")return;const dx=e.clientX-d.x,dy=e.clientY-d.y;if(Math.abs(dx)+Math.abs(dy)>5)mv=true;if(mv){w.scrollLeft=d.l-dx;w.scrollTop=d.t-dy}});
+ addEventListener("pointerup",()=>{d=null});
+ w.addEventListener("click",e=>{if(mv){e.stopPropagation();e.preventDefault();mv=false}},true);
+ w.addEventListener("wheel",e=>{if(e.ctrlKey||e.metaKey){e.preventDefault();setZoom(zoom*(e.deltaY<0?1.12:1/1.12),e.clientX,e.clientY)}},{passive:false});
+ let p0=null;const td=e=>Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+ w.addEventListener("touchstart",e=>{if(e.touches.length==2)p0={d:td(e),z:zoom}},{passive:true});
+ w.addEventListener("touchmove",e=>{if(e.touches.length==2&&p0){e.preventDefault();const a=e.touches[0],b=e.touches[1];setZoom(p0.z*td(e)/p0.d,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2);window._pz=Date.now()}},{passive:false});
+ w.addEventListener("touchend",e=>{if(e.touches.length<2)p0=null});
+ w.addEventListener("click",e=>{if(Date.now()-(window._pz||0)<400){e.stopPropagation();e.preventDefault()}},true);
+})();
+function setZoom(z,cx,cy){
+  const tw=$("#tw"),el=$("#zoom"),r=tw.getBoundingClientRect();z=Math.min(2.5,Math.max(.012,z));
+  if(cx==null){cx=r.left+r.width/2;cy=r.top+r.height/2}
+  const a=el.getBoundingClientRect(),px=(cx-a.left)/zoom,py=(cy-a.top)/zoom;
+  zoom=z;el.style.transform=`scale(${z})`;
+  const b=el.getBoundingClientRect();tw.scrollLeft+=b.left-(cx-px*z);tw.scrollTop+=b.top-(cy-py*z);
+  const pa=el.querySelector("svg.ln path");if(pa)pa.setAttribute("stroke-width",Math.max(3,1.2/z))}
+$("#mb").onclick=e=>{e.stopPropagation();$("#nav").hidden=!$("#nav").hidden};
+document.addEventListener("click",e=>{if(e.target.closest("#mb"))return;if(!e.target.closest("#nav")||e.target.closest("#nav button,#nav label"))$("#nav").hidden=true});
+$("#ren").onclick=()=>$("#ttl").click();
+load();render();(()=>{const t="__t";try{localStorage.setItem(t,"1");localStorage.removeItem(t)}catch(e){saveOK=false}warn()})();
+</script>
+</body>
+</html>
