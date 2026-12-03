@@ -41,6 +41,7 @@ main{padding:12px}
 .ev{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln)}
 .ev:last-child{border:0}.ev .d{min-width:62px;font-weight:700;color:var(--pri)}
 dialog{border:0;border-radius:14px;padding:18px;width:min(420px,94vw);background:var(--card);color:var(--tx)}
+#infb h3{margin:0 0 2px;font-size:20px;color:var(--pri)}#infb .sub{color:var(--mut);font-size:14px;margin-bottom:10px}#infb .sec{margin-top:10px;font-size:13px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.03em}#infb .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px}#infb .chip{border:1.5px solid var(--ln);border-radius:10px;padding:7px 11px;background:var(--bg);font-size:15px;cursor:pointer;color:var(--tx)}#infb .chip.m{background:var(--m)}#infb .chip.f{background:var(--f)}#infb .chip.dead{border-color:var(--dd);border-width:2px}#infb .chip small{color:var(--mut);margin-left:4px}#infb .none{color:var(--mut);font-size:14px;margin-top:4px}#infb .note{margin-top:10px;padding:8px 10px;border-radius:8px;background:var(--bg);font-size:14px}
 dialog::backdrop{background:rgba(0,0,0,.5)}
 dialog label{display:block;font-size:13px;color:var(--mut);margin-top:8px}
 dialog input,dialog select,dialog textarea{width:100%;padding:8px;border:1px solid var(--ln);border-radius:8px;background:var(--bg)}
@@ -131,6 +132,7 @@ header{background:linear-gradient(135deg,#6b4226,#8d5a34);box-shadow:0 2px 10px 
  <section class="view" id="v-ev"><div class="card" id="evs"></div></section>
 </main>
 
+<dialog id="inf"><div id="infb"></div><div class="row" style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn" id="inf-ed">✎ Sửa</button><button class="btn" id="inf-fd">📍 Tìm trên sơ đồ</button><button class="btn p" id="inf-x" style="margin-left:auto">Đóng</button></div></dialog>
 <dialog id="dlg"><form method="dialog" id="f">
   <h3 id="dt" style="margin:0 0 4px;color:var(--pri)">Thành viên</h3>
   <label>Họ và tên</label><input id="fn" required>
@@ -492,6 +494,24 @@ function rel(A,B){
   return `${b.n} là anh/chị/em họ hoặc họ hàng của ${a.n} — tổ chung là ${anc.n}, cách ${ia} đời và ${ib} đời.`}
 
 /* Dialog */
+let infId=null;
+function showInfo(id){const m=by(id);if(!m)return;infId=id;
+  const chip=x=>`<button type="button" class="chip ${x.g} ${isD(x)?"dead":""}" data-go="${x.id}">${esc(x.n)}<small>${esc(x.b||"")}${x.d?"–"+esc(x.d):""}</small></button>`;
+  const sec=(t,a)=>`<div class="sec">${t}</div>`+(a.length?`<div class="chips">${a.map(chip).join("")}</div>`:`<div class="none">Chưa có</div>`);
+  const sp=spo(m),f=by(m.p);
+  let hus=[];if(!f)hus=D.filter(x=>x.s==m.id||(x.sx||[]).includes(m.id));
+  const kd=kids(m.id).length?kids(m.id):hus.flatMap(h=>kids(h.id));
+  const tg=(m.tg||"").split(" ").filter(k=>LEG[k]&&k!="mat").map(k=>LEG[k][0]+" "+LEG[k][1]);
+  const sib=f?kids(f.id).filter(x=>x.id!=m.id):[];
+  $("#infb").innerHTML=`<h3>${esc(m.n)}</h3><div class="sub">${m.g=="m"?"Nam":"Nữ"} · ${esc(m.b||"?")}${m.d?" – "+esc(m.d):""}${m.dl?" · Giỗ "+esc(m.dl)+" (âm lịch)":""}${isD(m)?" · Đã mất":" · Còn sống"}</div>`
+   +(tg.length?`<div class="sub">${tg.join(" · ")}</div>`:"")
+   +sec(f?"Cha / mẹ":"Cha / mẹ",f?[f]:[])
+   +(f&&spo(f).length?`<div class="sec">Vợ/chồng của cha mẹ</div><div class="chips">${spo(f).map(chip).join("")}</div>`:"")
+   +sec(m.g=="m"?"Vợ":"Chồng",sp.length?sp:hus)
+   +sec(`Con (${kd.length})`,kd)
+   +(sib.length?sec(`Anh chị em (${sib.length})`,sib):"")
+   +(m.note?`<div class="note">${esc(m.note)}</div>`:"");
+  $("#inf").showModal()}
 function openDlg(id,parent,spouse){
   editId=id;const sp0=spouse?by(spouse):null;const m=id?by(id):{n:"",g:sp0?(sp0.g=="m"?"f":"m"):"m",b:"",d:"",dl:"",p:parent||null,s:spouse||null,note:""};
   $("#dt").textContent=id?"Sửa thành viên":"Thêm thành viên";
@@ -516,7 +536,12 @@ $("#nav").onclick=e=>{const v=e.target.dataset.v;if(!v)return;
   document.querySelectorAll(".view").forEach(s=>s.classList.toggle("on",s.id=="v-"+v))};
 $("#zoom").onclick=e=>{
   const t=e.target.closest("[data-t]");if(t){const i=+t.dataset.t;closed.has(i)?closed.delete(i):closed.add(i);renderTree();return}
-  const n=e.target.closest(".nd,.mn");if(n){sel=+n.dataset.id;renderTree();if(!edit)openDlg(sel)}};
+  const n=e.target.closest(".nd,.mn");if(n){sel=+n.dataset.id;renderTree();if(!edit)showInfo(sel)}};
+$("#infb").onclick=e=>{const c=e.target.closest("[data-go]");if(c)showInfo(+c.dataset.go)};
+$("#inf-x").onclick=()=>$("#inf").close();
+$("#inf-ed").onclick=()=>{$("#inf").close();openDlg(infId)};
+$("#inf-fd").onclick=()=>{$("#inf").close();sel=infId;renderTree();const e=document.querySelector(`#zoom [data-id="${infId}"]`);if(e)e.scrollIntoView({block:"center",inline:"center",behavior:"smooth"})};
+$("#inf").addEventListener("click",e=>{if(e.target==$("#inf"))$("#inf").close()});
 $("#ab").onclick=e=>{const b=e.target.closest("button");if(!b||!sel)return;const a=b.dataset.a;
   if(a=="kid")openDlg(null,sel);else if(a=="sp")openDlg(null,null,sel);else if(a=="ed")openDlg(sel);
   else if(a=="del"&&delMember(sel)){sel=null;render()}};
